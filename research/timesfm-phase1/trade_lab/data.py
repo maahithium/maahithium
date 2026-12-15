@@ -19,6 +19,8 @@ def validate_prices(frame: pd.DataFrame) -> pd.DataFrame:
     df['Close'] = pd.to_numeric(df['Close'], errors='raise')
     if df[['Date', 'Open', 'Close']].isna().any().any():
         raise ValueError('Missing dates or prices')
+    if not np.isfinite(df[['Open', 'Close']].to_numpy(dtype=float)).all():
+        raise ValueError('Non-finite prices')
     if (df[['Open', 'Close']] <= 0).any().any():
         raise ValueError('Non-positive prices')
     df = df.sort_values('Date').reset_index(drop=True)

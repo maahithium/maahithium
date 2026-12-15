@@ -8,6 +8,21 @@ from __future__ import annotations
 from dataclasses import dataclass
 import numpy as np
 import pandas as pd
+from .data import RESEARCH_CUTOFF, validate_prices
+
+
+def _ordered_research_prices(prices: pd.DataFrame) -> pd.DataFrame:
+    """Validate without silently reordering a position-aligned signal."""
+    clean = validate_prices(prices)
+    dates = pd.to_datetime(prices['Date'], errors='raise').dt.tz_localize(None)
+    if not dates.is_monotonic_increasing:
+        raise ValueError('Prices must be in chronological order')
+    if (clean.Date.dt.date >= RESEARCH_CUTOFF).any():
+        raise ValueError('Reserved 2025+ observations must not enter development runs')
+    clean.index = prices.index
+    if not clean.index.is_unique:
+        raise ValueError('Price index must be unique')
+    return clean
 
 
 @dataclass
@@ -20,7 +35,9 @@ class Result:
 def momentum_signal(prices: pd.DataFrame, ma_window: int = 200, mom_window: int = 63) -> pd.Series:
     if ma_window < 2 or mom_window < 1:
         raise ValueError('Invalid window')
-    close = prices['Close'].astype(float)
+    if not isinstance(ma_window, int) or not isinstance(mom_window, int):
+        raise ValueError('Windows must be integers')
+    close = _ordered_research_prices(prices)['Close']
     moving_average = close.rolling(ma_window, min_periods=ma_window).mean()
     # This signal is formed AFTER each day's close, and never acted on that day.
     return (close > moving_average) & (close > close.shift(mom_window))
@@ -36,12 +53,15 @@ def simulate(prices: pd.DataFrame, daily_target: pd.Series, *,
     Costs apply to each buy/sell notional; no final forced liquidation.
     Fractional shares, no taxes, no borrow, no shorting, no leverage.
     """
-    if starting_cash <= 0 or not (0 <= cost_bps < 10000):
+    if not np.isfinite(starting_cash) or starting_cash <= 0 or not np.isfinite(cost_bps) or not (0 <= cost_bps < 10000):
         raise ValueError('Invalid cash or trading cost')
-    if first_row < 1 or first_row >= len(prices):
+    prices = _ordered_research_prices(prices)
+    if not isinstance(first_row, int) or first_row < 1 or first_row >= len(prices):
         raise ValueError('Not enough data for selected warm-up')
-    if len(daily_target) != len(prices):
-        raise ValueError('Target length does not match prices')
+    if not isinstance(daily_target, pd.Series) or not daily_target.index.equals(prices.index):
+        raise ValueError('Target index must match price index exactly')
+    if not all(isinstance(value, (bool, np.bool_)) for value in daily_target.dropna()):
+        raise ValueError('Targets must be booleans or missing')
     fee_rate = cost_bps / 10000.0
     cash = float(starting_cash)
     shares = 0.0
