@@ -17,3 +17,9 @@ Open http://127.0.0.1:8000/demos/ in your browser. Node.js 22+ and Python 3 are 
 - **StoryTrail:** Haversine calculation and conservative proximity assessment accounting for uncertainty. No physical presence verification.
 
 The tests exercise representative edge cases. This is not a production or scientific validation.
+
+## Actual browser captures
+
+![Desktop capture of the two interactive examples](screenshots/desktop.png)
+
+[Mobile screenshot](screenshots/mobile.png) · [Verified browser test run](https://github.com/maahithium/maahithium/actions/runs/49569383874).
