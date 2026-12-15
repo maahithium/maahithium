@@ -10,7 +10,7 @@ I build and evaluate practical software systems, with an engineering background 
 
 | Project | Engineering focus | Evidence |
 |---|---|---|
-| **[VIGIL](https://github.com/maahithium/Vigil)** | Astronaut health telemetry, anomaly detection, simulation | Public TypeScript/React code, unit tests, [verified build](https://github.com/maahithium/Vigil/actions) |
+| **[VIGIL](https://github.com/maahithium/Vigil)** | Astronaut health telemetry, anomaly detection, simulation | Public TypeScript/React code, unit tests, [verified build](https://github.com/maahithium/Vigil/actions), [live simulation](https://maahithium.github.io/maahithium/vigil/) |
 | **[TimesFM evaluation](RESEARCH.md#timesfm--empirical-forecast-evaluation-2026)** | Python, time-series baselines, leakage-aware evaluation, cost-aware backtesting | Research summary; original results not independently reproduced here |
 | **[Clarify](https://github.com/maahithium/Clarify-beta)** | Recycling guidance, barcode scanning, Firebase and AI integration | Public JavaScript/React code, [security improvement branch](https://github.com/maahithium/Clarify-beta/pull/22) |
 | **[MarineScope](PROJECTS.md#marinescope--human-reviewed-underwater-video-analysis)** | Multimodal evidence review, structured observations, export | Case study, [standalone example](demos/README.md) |
