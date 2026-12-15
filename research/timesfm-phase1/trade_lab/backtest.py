@@ -31,8 +31,8 @@ def simulate(prices: pd.DataFrame, daily_target: pd.Series, *,
              first_row: int = 200) -> Result:
     """Execute signal from *previous* close at today's adjusted open.
 
-    daily_target[i] is a signal available after day i closes.
-    first_row is an inclusive index; benchmark and momentum start same day.
+    `daily_target[i]` is a signal available after day i closes.
+    `first_row` is an inclusive index; benchmark and momentum start same day.
     Costs apply to each buy/sell notional; no final forced liquidation.
     Fractional shares, no taxes, no borrow, no shorting, no leverage.
     """
