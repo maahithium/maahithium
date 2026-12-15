@@ -18,8 +18,6 @@ Open http://127.0.0.1:8000/demos/ in your browser. Node.js 22+ and Python 3 are 
 
 The tests exercise representative edge cases. This is not a production or scientific validation.
 
-## Actual browser captures
+## Verification
 
-![Desktop capture of the two interactive examples](screenshots/desktop.png)
-
-[Mobile screenshot](screenshots/mobile.png) · [Verified browser test run](https://github.com/maahithium/maahithium/actions/runs/49569383874).
+[Browser test results](https://github.com/maahithium/maahithium/actions/workflows/browser-demo.yml).

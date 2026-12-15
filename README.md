@@ -31,16 +31,11 @@ I build and evaluate practical software systems, with an engineering background 
 
 [Explore the Python forecasting evaluation example](research/README.md), a synthetic, reproducible illustration of baseline comparisons and chronological evaluation. It is not the original TimesFM pipeline.
 
-<img src="demos/screenshots/desktop.png" alt="Verified screenshot of the evidence-review and location-uncertainty examples" width="760" />
-
-[Mobile screenshot](demos/screenshots/mobile.png) · [Portfolio website source](index.html)
+[Portfolio website source](index.html)
 
 ## Verification
 
-[![Demo tests](https://github.com/maahithium/maahithium/actions/workflows/demos.yml/badge.svg)](https://github.com/maahithium/maahithium/actions/workflows/demos.yml)
-[![Browser verification](https://github.com/maahithium/maahithium/actions/workflows/browser-demo.yml/badge.svg)](https://github.com/maahithium/maahithium/actions/workflows/browser-demo.yml)
-[![Python evaluation](https://github.com/maahithium/maahithium/actions/workflows/python-example.yml/badge.svg)](https://github.com/maahithium/maahithium/actions/workflows/python-example.yml)
-[![VIGIL build](https://github.com/maahithium/Vigil/actions/workflows/verify.yml/badge.svg)](https://github.com/maahithium/Vigil/actions/workflows/verify.yml)
+[Demo tests](https://github.com/maahithium/maahithium/actions/workflows/demos.yml) · [Browser verification](https://github.com/maahithium/maahithium/actions/workflows/browser-demo.yml) · [Python evaluation](https://github.com/maahithium/maahithium/actions/workflows/python-example.yml) · [VIGIL build](https://github.com/maahithium/Vigil/actions/workflows/verify.yml)
 
 I aim to make project scope, limitations and reproducibility clear. Public examples use synthetic data where appropriate; private application source, credentials and operational configuration are excluded.
 

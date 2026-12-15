@@ -10,8 +10,7 @@ try {
   await page.goto("http://127.0.0.1:8000/");
   assert.match(await page.locator("h1").textContent(), /Building systems/);
   assert.equal(await page.locator("article.project").count(), 7);
-  await page.locator("img").scrollIntoViewIfNeeded();
-  await page.waitForFunction(()=>document.querySelector("img").complete && document.querySelector("img").naturalWidth>0);
+  assert.equal(await page.locator("img").count(), 0);
   for (const href of await page.locator("a[href='demos/']").evaluateAll(nodes=>nodes.map(n=>n.href))) {
     assert.equal((await page.request.get(href)).ok(), true);
   }
