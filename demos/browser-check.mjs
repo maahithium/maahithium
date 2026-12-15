@@ -7,6 +7,19 @@ try {
   const page = await browser.newPage({viewport:{width:1280,height:900},deviceScaleFactor:1});
   const errors=[];
   page.on("pageerror",err=>errors.push(err.message));
+  await page.goto("http://127.0.0.1:8000/");
+  assert.match(await page.locator("h1").textContent(), /Building systems/);
+  assert.equal(await page.locator("article.project").count(), 7);
+  await page.locator("img").scrollIntoViewIfNeeded();
+  await page.waitForFunction(()=>document.querySelector("img").complete && document.querySelector("img").naturalWidth>0);
+  for (const href of await page.locator("a[href='demos/']").evaluateAll(nodes=>nodes.map(n=>n.href))) {
+    assert.equal((await page.request.get(href)).ok(), true);
+  }
+  await page.screenshot({path:"screenshots/portfolio-desktop.png",fullPage:true});
+  await page.setViewportSize({width:390,height:844});
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+  await page.screenshot({path:"screenshots/portfolio-mobile.png",fullPage:true});
+  await page.setViewportSize({width:1280,height:900});
   await page.goto("http://127.0.0.1:8000/demos/");
   await page.locator("#status").waitFor();
   await page.waitForFunction(()=>document.querySelector("#status").textContent.includes("Within radius"));
