@@ -1,0 +1,57 @@
+name: Public repository history audit
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/history-audit.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Scan visible history without printing matches
+        shell: bash
+        run: |
+          docker pull ghcr.io/gitleaks/gitleaks:v8.30.0
+          result=0
+          for repo in Clarify-beta Vigil FigDock-Legal maahithium; do
+            scan="$RUNNER_TEMP/$repo.git"
+            if ! git clone --quiet --mirror "https://github.com/maahithium/$repo.git" "$scan"; then
+              echo "$repo: clone failed"
+              result=1
+              continue
+            fi
+            echo "$repo: $(git -C "$scan" rev-list --all --count) reachable commits"
+            code=0
+            docker run --rm --network none -e GIT_CONFIG_COUNT=1 -e GIT_CONFIG_KEY_0=safe.directory -e GIT_CONFIG_VALUE_0=/scan -v "$scan:/scan:ro" ghcr.io/gitleaks/gitleaks:v8.30.0 git --redact=100 --log-opts="--all" --exit-code=23 /scan >/dev/null 2>&1 || code=$?
+            case "$code" in
+              0) echo "$repo: no findings from Gitleaks rules";;
+              23) echo "$repo: potential credential findings (values suppressed)"; result=1;;
+              *) echo "$repo: scan failed (exit $code)"; result=1;;
+            esac
+          done
+          exit "$result"
+  policy-links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify expected FigDock URLs
+        shell: bash
+        run: |
+          result=0
+          for owner in maahithium maahith06; do
+            for page in privacy account-deletion; do
+              url="https://$owner.github.io/FigDock-Legal/$page/"
+              body="$RUNNER_TEMP/$owner-$page.html"
+              code=$(curl -L --max-time 20 -sS -o "$body" -w '%{http_code}' "$url") || code=000
+              if [ "$code" = "200" ] && grep -qi 'FigDock' "$body"; then
+                echo "$url: HTTP 200, FigDock content found"
+              else
+                echo "$url: HTTP $code or unexpected content"
+                if [ "$owner" = maahithium ]; then result=1; fi
+              fi
+            done
+          done
+          exit "$result"
