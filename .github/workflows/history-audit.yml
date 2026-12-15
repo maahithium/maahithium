@@ -33,25 +33,25 @@ jobs:
             esac
           done
           exit "$result"
-  policy-links:
+  public-links:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Verify expected FigDock URLs
+      - name: Verify published portfolio and policy pages
         shell: bash
         run: |
-          result=0
-          for owner in maahithium maahith06; do
-            for page in privacy account-deletion; do
-              url="https://$owner.github.io/FigDock-Legal/$page/"
-              body="$RUNNER_TEMP/$owner-$page.html"
-              code=$(curl -L --max-time 20 -sS -o "$body" -w '%{http_code}' "$url") || code=000
-              if [ "$code" = "200" ] && grep -qi 'FigDock' "$body"; then
-                echo "$url: HTTP 200, FigDock content found"
-              else
-                echo "$url: HTTP $code or unexpected content"
-                if [ "$owner" = maahithium ]; then result=1; fi
-              fi
-            done
-          done
-          exit "$result"
+          set -euo pipefail
+          check() {
+            local url="$1" marker="$2"
+            local body
+            body=$(mktemp)
+            curl --fail --location --retry 2 --max-time 30 --silent --show-error "$url" > "$body"
+            grep -Fqi "$marker" "$body"
+            rm "$body"
+            echo "$url: HTTP success and expected content"
+          }
+          check 'https://maahithium.github.io/maahithium/' 'Maahith Malhotra'
+          check 'https://maahithium.github.io/maahithium/demos/' 'synthetic'
+          check 'https://maahithium.github.io/maahithium/vigil/' 'Educational simulation'
+          check 'https://maahithium.github.io/FigDock-Legal/privacy/' 'FigDock'
+          check 'https://maahithium.github.io/FigDock-Legal/account-deletion/' 'FigDock'
