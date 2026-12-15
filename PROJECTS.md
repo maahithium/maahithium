@@ -57,3 +57,7 @@ flowchart LR
 ---
 
 Public source examples: [VIGIL](https://github.com/maahithium/Vigil) and [Clarify](https://github.com/maahithium/Clarify-beta).
+
+## Runnable examples
+
+[Run the standalone MarineScope and StoryTrail demonstrations](demos/README.md). They use synthetic inputs and are newly implemented, dependency-free illustrations rather than the original applications.

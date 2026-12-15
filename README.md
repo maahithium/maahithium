@@ -31,3 +31,7 @@ VIGIL and Clarify have public source repositories. The other projects are descri
 I value clear documentation, reproducible experiments, thoughtful interfaces and honest evaluation of what a prototype can and cannot do. The linked repositories contain implementation details and project limitations.
 
 I am interested in engineering and software development opportunities where I can contribute across technical disciplines.
+
+## Runnable demonstrations
+
+[Explore two self-contained engineering demonstrations](demos/README.md) covering evidence review, CSV export and location uncertainty. These are simplified synthetic implementations, separate from the private applications.
