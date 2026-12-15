@@ -8,7 +8,11 @@
 
 **Reported result.** My project records describe 3,522 forecast paths and 59 passing automated tests. The study did not find a convincing after-cost advantage over passive benchmarks, so I recommended against live deployment.
 
-**Evidence boundary.** These figures are reported from my earlier project/CV records. The original pipeline, dataset and execution artefacts are not available in this public repository and have not been independently reproduced here. The [separate synthetic Python example](research/README.md) illustrates the evaluation principles without claiming to reproduce TimesFM or the historical results.
+**Evidence boundary.** These figures are reported from my earlier project/CV records. The later forecasting-model pipeline, dataset and execution artefacts have not been independently reproduced here. The [original Phase 1 quantitative research code](research/timesfm-phase1/) dated 31 October 2026 has now been recovered and published; its six original tests passed locally. It is a baseline backtester, not a TimesFM inference implementation. The [separate synthetic Python example](research/README.md) illustrates the evaluation principles without claiming to reproduce TimesFM or the historical results.
+
+## Aerospace signal-processing research
+
+[VIBRA-BONE 3.2](research/VIBRA-BONE.md) documents a simulation-based study of longitudinal mechanical-response estimation, identifiability and robust numerical inversion. The case study includes the corrected benchmark denominators and known failure mode.
 
 ## Local language-model systems (2026–present)
 
