@@ -43,3 +43,5 @@ An omitted nuisance with exactly the same observation signature as the mechanica
 Python, NumPy, pandas, SciPy and scikit-learn. The original modules described in the specification are multisensor.py, longitudinal.py, mission_pipeline.py and longitudinal_dxa_calibration.py.
 
 Source of the reported results: *VIBRA-BONE 3.2 Technical Specification*, 14 November 2026, especially sections 5–8 and 10–11. I have retained the original technical documents; the corrected code archive was located but its raw bytes were unavailable during this portfolio update. Consequently, the published numerical results are documented project evidence, not a fresh independent rerun. The full implementation is not represented as public source here.
+
+A separate [runnable identifiability experiment](vibra-identifiability/) implements a weighted inverse of the documented virtual matrix and constructs indistinguishable synthetic histories. It is a new companion, not the original v3.2 implementation.

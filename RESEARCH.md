@@ -12,7 +12,7 @@
 
 ## Aerospace signal-processing research
 
-[VIBRA-BONE 3.2](research/VIBRA-BONE.md) documents a simulation-based study of longitudinal mechanical-response estimation, identifiability and robust numerical inversion. The case study includes the corrected benchmark denominators and known failure mode.
+[VIBRA-BONE 3.2](research/VIBRA-BONE.md) documents a simulation-based study of longitudinal mechanical-response estimation, identifiability and robust numerical inversion. The case study includes the corrected benchmark denominators and known failure mode. A [runnable numerical companion](research/vibra-identifiability/) demonstrates why identical-signature nuisance states cannot be separated.
 
 ## Local language-model systems (2026–present)
 
@@ -22,4 +22,4 @@
 
 **Evaluation focus.** Compare configurations under consistent prompts and hardware settings, record memory and throughput, and distinguish benchmark performance from end-to-end agent reliability. Different configurations have been explored over time; this portfolio does not present a single unverified benchmark as a current system guarantee.
 
-See the [systems case study](PROJECTS.md#local-ai-agent--self-hosted-inference-and-automation). Original logs, private configuration and operational endpoints are not published.
+See the [recorded November inference observation and reproducibility protocol](research/CHUCK.md) and the [systems case study](PROJECTS.md#local-ai-agent--self-hosted-inference-and-automation). Original logs, private configuration and operational endpoints are not published.

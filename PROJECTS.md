@@ -16,7 +16,7 @@ flowchart LR
     D --> E[CSV or PDF report]
 ```
 
-**Engineering evidence.** The private repository includes unit tests for timestamp formatting, taxon normalisation, upload size and format validation, duration limits and CSV generation. Test execution and deployment status are not independently verified.
+**Engineering evidence.** The private repository includes unit tests for timestamp formatting, taxon normalisation, upload size and format validation, duration limits and CSV generation. On the private sanitised review branch, automated tests, type checking, build and clean-source credential scanning passed, including CSV formula-like input and multiline metadata regression tests. No live provider or deployment verification is claimed.
 
 **Limitations.** This is an evidence-review prototype, not a scientifically validated species census. Sampling and environmental conditions can affect results.
 
@@ -34,7 +34,7 @@ flowchart LR
     D --> E[Audio playback]
 ```
 
-**Engineering evidence.** The private repository includes nine unit tests covering geographical distance, formatting, demo mode, missing location, out-of-range positions and GPS accuracy. Tests have not been independently executed for this portfolio.
+**Engineering evidence.** The private sanitised review branch passed automated tests, type checking, build and clean-source credential scanning, including invalid coordinates, non-finite accuracy, and uncertainty crossing the unlock radius. No live Firebase deployment or physical-presence validation is claimed.
 
 **Limitations.** GPS uncertainty and straight-line distances do not establish a reliable pedestrian route or physical presence.
 
@@ -52,7 +52,7 @@ flowchart LR
 
 **Design focus.** Linux-based service orchestration, local llama.cpp inference, agent workflows, browser integration and Python automation. Separating inference from orchestration enables individual service monitoring and controlled workflow execution.
 
-**Status.** Personal experimental infrastructure. No public operational endpoints, credentials, private prompts or deployment details are included in this portfolio.
+**Status.** Personal experimental infrastructure. A [historical inference observation and reproducibility protocol](research/CHUCK.md) distinguishes reported throughput from validated repeatable measurements. No public operational endpoints, credentials, private prompts or deployment details are included in this portfolio.
 
 ---
 
