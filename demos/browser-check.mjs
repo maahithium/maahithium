@@ -1,9 +1,8 @@
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
-import { mkdir, readFile } from "node:fs/promises";
+import { readFile } from "node:fs/promises";
 const browser = await chromium.launch({headless:true});
 try {
-  await mkdir("screenshots",{recursive:true});
   const page = await browser.newPage({viewport:{width:1280,height:900},deviceScaleFactor:1});
   const errors=[];
   page.on("pageerror",err=>errors.push(err.message));
@@ -12,13 +11,17 @@ try {
   assert.equal(await page.locator("article.project").count(), 8);
   await page.getByRole("heading",{name:"VIBRA-BONE 3.2",exact:true}).waitFor();
   assert.equal(await page.locator("img").count(), 0);
-  for (const href of await page.locator("a[href='demos/']").evaluateAll(nodes=>nodes.map(n=>n.href))) {
-    assert.equal((await page.request.get(href)).ok(), true);
+  for (const href of await page.locator("a[href]").evaluateAll(nodes=>nodes.map(n=>n.href))) {
+    const url = new URL(href);
+    if (url.origin !== "http://127.0.0.1:8000") continue;
+    assert.equal((await page.request.get(url.href)).ok(), true, url.href);
+    if (url.hash && url.pathname === "/") {
+      assert.equal(await page.evaluate(id=>Boolean(document.getElementById(id)), decodeURIComponent(url.hash.slice(1))), true, url.href);
+    }
   }
-  await page.screenshot({path:"screenshots/portfolio-desktop.png",fullPage:true});
+  assert.equal(await page.getByRole("link",{name:"Live simulation",exact:true}).count(),1);
   await page.setViewportSize({width:390,height:844});
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
-  await page.screenshot({path:"screenshots/portfolio-mobile.png",fullPage:true});
   await page.setViewportSize({width:1280,height:900});
   await page.goto("http://127.0.0.1:8000/demos/");
   await page.locator("#status").waitFor();
@@ -35,12 +38,10 @@ try {
   assert.match(await readFile(await file.path(),"utf8"),/amended/);
   await page.locator("#distance").evaluate(el=>{el.value="95";el.dispatchEvent(new Event("input"));});
   assert.match(await page.locator("#status").textContent(),/Uncertain/);
-  await page.screenshot({path:"screenshots/desktop.png",fullPage:true});
   await page.locator("#preview").check();
   assert.match(await page.locator("#status").textContent(),/Preview unlocked/);
   await page.setViewportSize({width:390,height:844});
-  await page.screenshot({path:"screenshots/mobile.png",fullPage:true});
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
   assert.deepEqual(errors,[]);
-  console.log("Browser checks passed; desktop and mobile screenshots captured.");
+  console.log("Browser checks passed: navigation, CSV export, state changes, responsive layout and no decorative images.");
 } finally { await browser.close(); }

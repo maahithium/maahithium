@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['demos/**','.github/workflows/browser-demo.yml']
+    paths: ['index.html','demos/**','vigil/**','.github/workflows/browser-demo.yml']
 permissions:
   contents: read
 jobs:
@@ -17,14 +17,9 @@ jobs:
           node-version: '22'
       - run: npm install --no-save --ignore-scripts playwright@1.65.0
       - run: npx playwright install --with-deps chromium
-      - name: Test and capture actual screenshots
+      - name: Verify links and interactions
         run: |
           python3 -m http.server 8000 --bind 127.0.0.1 > /tmp/demo-http.log 2>&1 &
           trap 'kill $!' EXIT
           for i in {1..20}; do curl -fsS http://127.0.0.1:8000/demos/ >/dev/null && break; sleep 1; done
           node demos/browser-check.mjs
-      - uses: actions/upload-artifact@v4
-        with:
-          name: demo-screenshots
-          path: screenshots/
-          retention-days: 30
