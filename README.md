@@ -1,37 +1,42 @@
 # Maahith Malhotra
 
-Engineering and software development | Applied AI | Full-stack systems
+**Engineering · Applied AI · Software systems**
 
-I enjoy building practical systems that combine engineering principles, software and data. My projects span aerospace simulation, AI-assisted evidence review, sustainability, geospatial applications and financial software.
+I build and evaluate practical software systems, with an engineering background and a focus on data, simulation, reliability and responsible AI integration. My work combines hands-on development with AI-assisted engineering tools, empirical evaluation and testing.
+
+[Engineering case studies](PROJECTS.md) · [Runnable examples](demos/README.md) · [AI research notes](RESEARCH.md) · [Verification](#verification)
 
 ## Selected projects
 
-| Project | Focus | Technologies |
+| Project | Engineering focus | Evidence |
 |---|---|---|
-| [VIGIL](https://github.com/maahithium/Vigil) | Astronaut health telemetry and decision-support simulation, developed for the NASA Space Apps Challenge | TypeScript, React, statistical modelling, unit testing |
-| [Clarify](https://github.com/maahithium/Clarify-beta) | Barcode-based recycling guidance and packaging-level information | JavaScript, React, Firebase, Gemini integration |
-| MarineScope | Human-reviewed underwater video analysis prototype | TypeScript, React, Express, multimodal AI |
-| StoryTrail | Location-aware audio storytelling and walking trails | TypeScript, React, Leaflet, browser geolocation |
-| FigDock | Android-first financial management software for small businesses; under development and testing | Flutter, Dart, Firebase |
-| Local AI agent | Locally hosted language-model inference and workflow orchestration | Linux, llama.cpp, Python, system services |
+| **[VIGIL](https://github.com/maahithium/Vigil)** | Astronaut health telemetry, anomaly detection, simulation | Public TypeScript/React code, unit tests, [verified build](https://github.com/maahithium/Vigil/actions) |
+| **[TimesFM evaluation](RESEARCH.md#timesfm--empirical-forecast-evaluation-2026)** | Python, time-series baselines, leakage-aware evaluation, cost-aware backtesting | Research summary; original results not independently reproduced here |
+| **[Clarify](https://github.com/maahithium/Clarify-beta)** | Recycling guidance, barcode scanning, Firebase and AI integration | Public JavaScript/React code, [security improvement branch](https://github.com/maahithium/Clarify-beta/pull/22) |
+| **[MarineScope](PROJECTS.md#marinescope--human-reviewed-underwater-video-analysis)** | Multimodal evidence review, structured observations, export | Case study, [standalone example](demos/README.md) |
+| **[StoryTrail](PROJECTS.md#storytrail--location-aware-audio-experiences)** | Geospatial calculations, audio and GPS uncertainty | Case study, [standalone example](demos/README.md) |
+| **[FigDock](PROJECTS.md#figdock--small-business-financial-software)** | Android, financial data integrity, offline-first workflows | Case study; internal testing, not a public production release |
+| **[Chuck](PROJECTS.md#local-ai-agent--self-hosted-inference-and-automation)** | Local LLM inference, constrained compute, workflow orchestration | Systems case study and research notes |
 
-VIGIL and Clarify have public source repositories. The other projects are described at a high level only; their operational code and configuration are not published here.
+## Technical capabilities
 
-[Read the engineering case studies](PROJECTS.md) for MarineScope, StoryTrail, FigDock and the local AI agent.
+- **Engineering and evaluation:** statistical modelling, time-series evaluation, telemetry, geospatial calculations, failure-mode analysis.
+- **Software development:** Python, TypeScript, JavaScript, Dart, React, Flutter, REST APIs and data modelling.
+- **AI systems:** model integration, local quantised inference, tool orchestration and human review.
+- **Reliability:** automated tests, build verification, input validation, access control, Git and Linux.
 
-## Technical interests
+## See the work
 
-- **Software engineering:** TypeScript, JavaScript, Python, Dart, React and Flutter.
-- **Applied AI:** language-model integration, multimodal workflows, local inference and human verification.
-- **Systems engineering:** data modelling, simulation, statistical analysis, testing and reliability.
-- **Infrastructure:** Linux, Git, deployment workflows and credential-aware application design.
+[Run the evidence-review and location-uncertainty demonstrations](demos/README.md). They are newly implemented, self-contained simulations, separate from the original private applications.
 
-## Approach
+[Explore the Python forecasting evaluation example](research/README.md), a synthetic, reproducible illustration of baseline comparisons and chronological evaluation. It is not the original TimesFM pipeline.
 
-I value clear documentation, reproducible experiments, thoughtful interfaces and honest evaluation of what a prototype can and cannot do. The linked repositories contain implementation details and project limitations.
+## Verification
 
-I am interested in engineering and software development opportunities where I can contribute across technical disciplines.
+[![Demo tests](https://github.com/maahithium/maahithium/actions/workflows/demos.yml/badge.svg)](https://github.com/maahithium/maahithium/actions/workflows/demos.yml)
+[![Browser verification](https://github.com/maahithium/maahithium/actions/workflows/browser-demo.yml/badge.svg)](https://github.com/maahithium/maahithium/actions/workflows/browser-demo.yml)
+[![VIGIL build](https://github.com/maahithium/Vigil/actions/workflows/verify.yml/badge.svg)](https://github.com/maahithium/Vigil/actions/workflows/verify.yml)
 
-## Runnable demonstrations
+I aim to make project scope, limitations and reproducibility clear. Public examples use synthetic data where appropriate; private application source, credentials and operational configuration are excluded.
 
-[Explore two self-contained engineering demonstrations](demos/README.md) covering evidence review, CSV export and location uncertainty. These are simplified synthetic implementations, separate from the private applications.
+I am interested in engineering, software development and applied AI opportunities.
