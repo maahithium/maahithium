@@ -17,6 +17,8 @@ I enjoy building practical systems that combine engineering principles, software
 
 VIGIL and Clarify have public source repositories. The other projects are described at a high level only; their operational code and configuration are not published here.
 
+[Read the engineering case studies](PROJECTS.md) for MarineScope, StoryTrail, FigDock and the local AI agent.
+
 ## Technical interests
 
 - **Software engineering:** TypeScript, JavaScript, Python, Dart, React and Flutter.
