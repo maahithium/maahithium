@@ -1,0 +1,12 @@
+# Benchmark, dense mode and tests. Install CPU PyTorch from its own index:
+#   pip install -r requirements-bench.txt --extra-index-url https://download.pytorch.org/whl/cpu
+-r requirements.txt
+torch==2.16.0
+sentence-transformers==6.3.0
+transformers==5.27.1
+tokenizers==0.23.3
+scikit-learn==1.9.1
+pytrec-eval-terrier==0.5.11
+httpx==0.29.0
+pytest==9.2.0
+ruff==0.17.7

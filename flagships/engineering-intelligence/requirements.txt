@@ -1,2 +1,4 @@
-fastapi==0.115.12
-uvicorn==0.34.2
+# Search API (BM25 only). Used by the Docker image.
+fastapi==0.168.1
+uvicorn==0.58.0
+numpy==2.4.6
