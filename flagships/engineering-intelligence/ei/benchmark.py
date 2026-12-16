@@ -170,8 +170,13 @@ def main(argv=None) -> int:
     args = parser.parse_args(argv)
 
     import torch
+    from threadpoolctl import threadpool_limits
 
     torch.set_num_threads(args.threads)
+    # NumPy's OpenBLAS threads keep spinning after each similarity search and
+    # starve PyTorch's encoder threads (measured: 118 ms vs 7.5 ms per query
+    # encoding). The query-by-corpus product is small, so one BLAS thread is enough.
+    threadpool_limits(1, user_api="blas")
     needs_dense = {"dense", "hybrid", "hybrid+ce"} & set(args.methods)
     needs_ce = {"bm25+ce", "hybrid+ce"} & set(args.methods)
     encoder = sentence_transformer(*DENSE_MODEL) if needs_dense else None

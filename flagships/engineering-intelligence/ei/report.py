@@ -11,8 +11,12 @@ from pathlib import Path
 
 from .metrics import paired_permutation_test
 
-# BM25 nDCG@10 from Thakur et al. (2021), BEIR, Table 2 (Elasticsearch BM25).
+# Published nDCG@10 reference points.
+# Thakur et al. (2021), BEIR, Table 2: Elasticsearch BM25 and BM25 + cross-encoder re-ranking.
 BEIR_PAPER_BM25 = {"scifact": 0.665, "nfcorpus": 0.325, "fiqa": 0.236, "arguana": 0.315}
+BEIR_PAPER_BM25_CE = {"scifact": 0.688, "nfcorpus": 0.350, "fiqa": 0.347, "arguana": 0.311}
+# Kamalloo et al. (2024), Resources for Brewing BEIR, Table 3: Pyserini BM25 "flat" (title + text as one field).
+PYSERINI_BM25_FLAT = {"scifact": 0.679, "nfcorpus": 0.322, "fiqa": 0.236, "arguana": 0.397}
 LABELS = {
     "bm25_nostem": "BM25, no stemming",
     "bm25": "BM25 (Porter stemming)",
@@ -68,7 +72,13 @@ def render(summaries, per_query, env) -> str:
         "",
         header,
         rule,
-        "| *BM25 in the BEIR paper* | " + " | ".join(f"*{BEIR_PAPER_BM25.get(n, '–')}*" for n in names) + " |",
+        "| *Published: BM25, BEIR paper* | " + " | ".join(f"*{BEIR_PAPER_BM25.get(n, '–')}*" for n in names) + " |",
+        "| *Published: BM25 flat, Pyserini* | "
+        + " | ".join(f"*{PYSERINI_BM25_FLAT.get(n, '–')}*" for n in names)
+        + " |",
+        "| *Published: BM25 + cross-encoder, BEIR paper* | "
+        + " | ".join(f"*{BEIR_PAPER_BM25_CE.get(n, '–')}*" for n in names)
+        + " |",
         *[f"| {LABELS[m]} | " + " | ".join(_cell(s, m, "ndcg@10") for s in summaries) + " |" for m in methods],
         "",
         "95% bootstrap confidence intervals over queries:",
