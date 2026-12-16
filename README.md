@@ -6,6 +6,10 @@ I build and evaluate practical software systems, with an engineering background 
 
 [Engineering case studies](PROJECTS.md) · [Runnable examples](demos/README.md) · [AI research notes](RESEARCH.md) · [Verification](VERIFICATION.md)
 
+## Flagship AI engineering development
+
+[Engineering Intelligence · Agent Reliability Lab · AeroPredict](flagships/README.md) — new runnable implementations in retrieval, tool-use evaluation and PyTorch predictive maintenance. Development status and evaluation limits are documented in each project.
+
 ## Selected projects
 
 | Project | Engineering focus | Evidence |

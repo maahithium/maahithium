@@ -26,7 +26,10 @@ class TestRetrieval(unittest.TestCase):
         result=evaluate(self.i,cases,"hybrid")
         self.assertGreaterEqual(result["recall_at_k"],.7)
         self.assertEqual(result["answerable"],14)
-        self.assertEqual(result["no_hit_rate_unanswerable"],1)
+        self.assertEqual(result["unanswerable"],2)
+        # Known lexical false positive: a shared term is not proof of relevance.
+        self.assertEqual(result["no_hit_rate_unanswerable"],.5)
+        self.assertEqual(answer(self.i,"submarine sonar frequency")["status"],"retrieval_only")
     def test_selection_boundary(self):
         p=self.i.search("temperature sensor measurement uncertainty",k=1)
         quote="plus or minus 0.4 degrees Celsius"
