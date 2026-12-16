@@ -1,0 +1,31 @@
+{
+  "aeropredict": "1.0.0",
+  "git_commit": "e31a0d0d0af492b0a588ee7c5f1d5bd2fbb92b12",
+  "command": "python -m aeropredict.run --data-dir data_local --out results --subsets FD002",
+  "python": "3.11.15",
+  "platform": "Linux-6.1.192-240.417.amzn2023.x86_64-x86_64-with-glibc2.34",
+  "processor": "x86_64",
+  "torch": "2.16.0+cpu",
+  "torch_threads": 4,
+  "numpy": "2.4.6",
+  "scikit_learn": "1.9.1",
+  "dataset_sha256": "74bef434a34db25c7bf72e668ea4cd52afe5f2cf8e44367c55a82bfd91a5a34f",
+  "window": 30,
+  "rul_cap": 125,
+  "max_epochs": 60,
+  "subset": "FD002",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "models": [
+    "constant",
+    "ridge",
+    "gbt",
+    "cnn",
+    "lstm"
+  ]
+}

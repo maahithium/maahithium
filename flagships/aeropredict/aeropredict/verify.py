@@ -11,6 +11,8 @@ import argparse
 import sys
 from pathlib import Path
 
+import torch
+
 from .data import SUBSETS, load_subset
 from .features import DEFAULT_CAP, DEFAULT_WINDOW
 from .models import MODEL_NAMES
@@ -27,6 +29,8 @@ def main(argv=None) -> int:
     parser.add_argument("--models", nargs="+", default=["ridge", "gbt"], choices=MODEL_NAMES)
     parser.add_argument("--tolerance", type=float, default=0.05, help="allowed test RMSE difference, cycles")
     args = parser.parse_args(argv)
+    torch.set_num_threads(4)  # same as the benchmark runs
+    torch.use_deterministic_algorithms(True)
 
     committed = {r["model"]: r for r in load_runs(args.results / args.subset / "runs.jsonl") if r["seed"] == args.seed}
     data = prepare(load_subset(args.data_dir, args.subset), args.seed, DEFAULT_WINDOW, DEFAULT_CAP)
