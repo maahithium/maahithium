@@ -4,7 +4,7 @@
 
 I build and evaluate practical software systems, with an engineering background and a focus on data, simulation, reliability and responsible AI integration. My work combines hands-on development with AI-assisted engineering tools, empirical evaluation and testing.
 
-[Engineering case studies](PROJECTS.md) · [Runnable examples](demos/README.md) · [AI research notes](RESEARCH.md) · [Verification](#verification)
+[Engineering case studies](PROJECTS.md) · [Runnable examples](demos/README.md) · [AI research notes](RESEARCH.md) · [Verification](VERIFICATION.md)
 
 ## Selected projects
 
@@ -35,6 +35,8 @@ I build and evaluate practical software systems, with an engineering background 
 [Live portfolio website](https://maahithium.github.io/maahithium/)
 
 ## Verification
+
+[Project evidence, reproducibility and limitations](VERIFICATION.md)
 
 [Demo tests](https://github.com/maahithium/maahithium/actions/workflows/demos.yml) · [Browser verification](https://github.com/maahithium/maahithium/actions/workflows/browser-demo.yml) · [Python evaluation](https://github.com/maahithium/maahithium/actions/workflows/python-example.yml) · [VIGIL build](https://github.com/maahithium/Vigil/actions/workflows/verify.yml) · [Research baseline CI](https://github.com/maahithium/maahithium/actions/workflows/timesfm-phase1.yml) · [Clarify emulator checks](https://github.com/maahithium/Clarify-beta/actions/runs/49581790122)
 
