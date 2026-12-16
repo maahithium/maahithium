@@ -1,0 +1,24 @@
+name: Agent reliability harness
+on:
+  push:
+    branches: [main]
+    paths: ['flagships/agent-reliability/**','.github/workflows/agent-reliability.yml']
+  pull_request:
+    branches: [main]
+    paths: ['flagships/agent-reliability/**','.github/workflows/agent-reliability.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: flagships/agent-reliability
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s . -p 'test_*.py' -v
+      - run: python lab.py
