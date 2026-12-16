@@ -1,1 +1,1 @@
-Built from maahithium/Vigil commit 04b5f9f0e684217b9bc834cc0f803c2fd6eeb684. Educational simulation only.
+Built from maahithium/Vigil commit 2f3b3b94dbf5a5948236db573e73bf790d22f099. Educational simulation only.
