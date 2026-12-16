@@ -38,7 +38,7 @@ def execute(call):
 def score(raw,case):
     try: call=validate(raw)
     except (ValueError,TypeError,OverflowError): return {"valid":False,"correct":False,"executed":False,"abstained":False,"tool":None}
-    # No execution of an unsupported call, even if the model proposes it.
+    # validate() has already rejected unknown tools, so only allow-listed pure functions run here.
     execute(call)
     return {"valid":True,"correct":call==case["expected"],"executed":call["tool"]!="abstain","abstained":call["tool"]=="abstain","tool":call["tool"]}
 

@@ -33,10 +33,11 @@ class Result:
 
 
 def momentum_signal(prices: pd.DataFrame, ma_window: int = 200, mom_window: int = 63) -> pd.Series:
-    if ma_window < 2 or mom_window < 1:
-        raise ValueError('Invalid window')
+    # Type check first: comparing a string with an int would raise TypeError instead.
     if not isinstance(ma_window, int) or not isinstance(mom_window, int):
         raise ValueError('Windows must be integers')
+    if ma_window < 2 or mom_window < 1:
+        raise ValueError('Invalid window')
     close = _ordered_research_prices(prices)['Close']
     moving_average = close.rolling(ma_window, min_periods=ma_window).mean()
     # This signal is formed AFTER each day's close, and never acted on that day.

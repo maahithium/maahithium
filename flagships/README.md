@@ -1,11 +1,11 @@
-# Flagship AI engineering projects
+# Flagship projects
 
-Three standalone, independently runnable development projects. These are new AI-assisted implementations, not previous employment or production-deployed systems.
+Each project is a standalone Python package with its own README, pinned requirements, tests and GitHub Actions workflow.
 
-| Project | Current implementation | Next evaluation milestone |
-|---|---|---|
-| [Engineering Intelligence](engineering-intelligence/) | BM25, sparse vectors, rank fusion, local model adapters, citation validation, FastAPI and container recipe | Held-out retrieval and answerability evaluation with real offline embedding and generation models |
-| [Chuck — Agent Reliability Lab](agent-reliability/) | Strict tool schema, closed execution sandbox, ten labelled development cases, local model adapter and metrics | Compare real local models on a larger held-out suite |
-| [AeroPredict](aeropredict/) | Group-separated RUL training pipeline, ridge and PyTorch MLP, C-MAPSS FD001 reader | Run the official simulated dataset and persist/serve a validated research model |
+| Project | Data | Headline result | CI |
+|---|---|---|---|
+| [AeroPredict](aeropredict/) | NASA C-MAPSS FD001–FD004 | Gradient-boosted trees: test RMSE 12.0–13.9 cycles, ahead of a CNN and an LSTM, over 5 seeds | Tests, lint, and recomputation of committed FD001/FD004 results |
+| [Hybrid retrieval](engineering-intelligence/) | BEIR SciFact, NFCorpus, FiQA, ArguAna | BM25 + dense fusion: +0.03 to +0.12 nDCG@10 over BM25, p ≤ 0.015 on all four | Tests, lint, recomputation of SciFact results, container smoke test |
+| [Tool-call harness](agent-reliability/) | 10 hand-written cases | None yet: the harness is tested, but no real model has been scored | Tests and an oracle run |
 
-No paid API calls, private Chuck code, CheekyCycle source or credentials are included. All initial test data is invented. Results from test doubles or synthetic training are not evidence of real model performance.
+These projects were built with substantial help from an AI coding assistant. Every published number comes from the committed code, and the commands in each README regenerate it.

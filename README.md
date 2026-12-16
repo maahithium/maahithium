@@ -1,49 +1,43 @@
 # Maahith Malhotra
 
-**Engineering · Applied AI · Software systems**
+I build and evaluate machine-learning and software systems. The two projects below run on public data, have tests and CI, and publish their results with the code that produced them. CI downloads the data and recomputes part of each benchmark on every change.
 
-I build and evaluate practical software systems, with an engineering background and a focus on data, simulation, reliability and responsible AI integration. My work combines hands-on development with AI-assisted engineering tools, empirical evaluation and testing.
+## Machine learning projects
 
-[Engineering case studies](PROJECTS.md) · [Runnable examples](demos/README.md) · [AI research notes](RESEARCH.md) · [Verification](VERIFICATION.md)
+### [AeroPredict: remaining-useful-life prediction on NASA C-MAPSS](flagships/aeropredict/)
 
-## Flagship AI engineering development
+I compare five models on all four turbofan subsets, with 5 seeds each and engine-level validation splits. Gradient-boosted trees on window features reach a test RMSE of **12.0 / 13.0 / 12.7 / 13.9 cycles** (FD001–FD004). They beat a 1D CNN and an LSTM on every subset, and train 7 to 40 times faster. An ablation shows that normalising sensors per operating condition drives most of the FD002/FD004 result (RMSE 16.5 → 13.0 and 18.7 → 13.9). As a leakage check, a model trained on shuffled labels scores no better than the constant baseline.
 
-[Engineering Intelligence · Agent Reliability Lab · AeroPredict](flagships/README.md) — new runnable implementations in retrieval, tool-use evaluation and PyTorch predictive maintenance. Development status and evaluation limits are documented in each project.
+`Python` `PyTorch` `scikit-learn` · [results](flagships/aeropredict/results/summary.md) · [CI](https://github.com/maahithium/maahithium/actions/workflows/aeropredict.yml)
 
-## Selected projects
+### [Hybrid retrieval evaluated on BEIR](flagships/engineering-intelligence/)
 
-| Project | Engineering focus | Evidence |
+This search engine combines BM25 (SQLite FTS5), MiniLM embeddings, reciprocal-rank fusion and cross-encoder re-ranking. I scored it on four BEIR test sets, 2,677 queries in total. Hybrid search beats BM25 on all four, by **+0.03 to +0.12 nDCG@10** (paired permutation tests, p ≤ 0.015). Adding a cross-encoder on top made queries 12 to 170 times slower and did not improve results. Metrics are checked against `pytrec_eval`. The project also includes a FastAPI service and a Docker image.
+
+`Python` `sentence-transformers` `FastAPI` `Docker` · [results](flagships/engineering-intelligence/results/summary.md) · [CI](https://github.com/maahithium/maahithium/actions/workflows/engineering-intelligence.yml)
+
+## Software projects
+
+| Project | What it is | Evidence |
 |---|---|---|
-| **[VIGIL](https://github.com/maahithium/Vigil)** | Astronaut health telemetry, anomaly detection, simulation | Public TypeScript/React code, unit tests, [verified build](https://github.com/maahithium/Vigil/actions), [live simulation](https://maahithium.github.io/maahithium/vigil/) |
-| **[VIBRA-BONE 3.2](research/VIBRA-BONE.md)** | Aerospace signal processing, sparse inverse modelling, longitudinal estimation | [Numerical companion](research/vibra-identifiability/) and case study; 416 reported synthetic missions |
-| **[TimesFM evaluation](RESEARCH.md#timesfm--empirical-forecast-evaluation-2026)** | Python, time-series baselines, leakage-aware evaluation, cost-aware backtesting | [Recovered Phase 1 source](research/timesfm-phase1/) and research summary; later model results not reproduced here |
-| **[Clarify](https://github.com/maahithium/Clarify-beta)** | Recycling guidance, barcode scanning, Firebase and AI integration | Public JavaScript/React code, [tested authenticated AI candidate](https://github.com/maahithium/Clarify-beta/pull/23) (not deployed) |
-| **[MarineScope](PROJECTS.md#marinescope--human-reviewed-underwater-video-analysis)** | Multimodal evidence review, structured observations, export | Case study, [standalone example](demos/README.md) |
-| **[StoryTrail](PROJECTS.md#storytrail--location-aware-audio-experiences)** | Geospatial calculations, audio and GPS uncertainty | Case study, [standalone example](demos/README.md) |
-| **[FigDock](PROJECTS.md#figdock--small-business-financial-software)** | Android, financial data integrity, offline-first workflows | Case study; internal testing, not a public production release |
-| **[Chuck](PROJECTS.md#local-ai-agent--self-hosted-inference-and-automation)** | Local LLM inference, constrained compute, workflow orchestration | [Inference observation and benchmark protocol](research/CHUCK.md) |
+| **[VIGIL](https://github.com/maahithium/Vigil)** | Astronaut health-telemetry simulation with baseline-relative anomaly detection (NASA Space Apps) | TypeScript/React source, unit tests, [CI](https://github.com/maahithium/Vigil/actions/workflows/verify.yml), [live simulation](https://maahithium.github.io/maahithium/vigil/) |
+| **[Clarify](https://github.com/maahithium/Clarify-beta)** | Barcode-based UK recycling guidance with Firebase and optional AI tips | JavaScript/React source; server-side AI proxy with tests in [PR #23](https://github.com/maahithium/Clarify-beta/pull/23) |
+| **[MarineScope](PROJECTS.md#marinescope--human-reviewed-underwater-video-analysis)** | Underwater video review: a multimodal model proposes sightings, a person accepts or rejects them | Private repository; [case study](PROJECTS.md#marinescope--human-reviewed-underwater-video-analysis) and [browser demo](demos/) |
+| **[StoryTrail](PROJECTS.md#storytrail--location-aware-audio-experiences)** | Location-gated audio stories that account for GPS uncertainty | Private repository; [case study](PROJECTS.md#storytrail--location-aware-audio-experiences) and [browser demo](demos/) |
+| **[Tool-call harness](flagships/agent-reliability/)** | Scores a local LLM's JSON tool calls against a schema and an allow-listed sandbox | Python, 8 tests; harness only, no model results yet |
+| **[FigDock](PROJECTS.md#figdock--small-business-financial-software)** | Android bookkeeping app in Flutter | In development; [case study](PROJECTS.md#figdock--small-business-financial-software) |
 
-## Technical capabilities
+## Research notes
 
-- **Engineering and evaluation:** signal processing, sparse inverse problems, statistical modelling, time-series evaluation, telemetry and failure-mode analysis.
-- **Software development:** Python, TypeScript, JavaScript, Dart, React, Flutter, REST APIs and data modelling.
-- **AI systems:** model integration, local quantised inference, tool orchestration and human review.
-- **Reliability:** automated tests, build verification, input validation, access control, Git and Linux.
+[RESEARCH.md](RESEARCH.md) describes earlier work: a TimesFM forecasting study, the VIBRA-BONE vibration-response simulation, and local LLM inference on a mini-PC. Most of its numbers come from my own project records. The original code or raw outputs are not public, so those numbers are labelled as unreproduced. The [recovered backtester](research/timesfm-phase1/) and an [identifiability example](research/vibra-identifiability/) are runnable.
 
-## See the work
+## What these projects show
 
-[Run the evidence-review and location-uncertainty demonstrations](demos/README.md). They are newly implemented, self-contained simulations, separate from the original private applications.
+- **Experimental design.** Splits by engine and by query, multiple seeds, ablations, a shuffled-label leakage control, bootstrap confidence intervals and paired permutation tests.
+- **Machine learning.** PyTorch sequence models, gradient boosting, and sparse, dense and hybrid retrieval with cross-encoder re-ranking.
+- **Software engineering.** Python packages with pytest and ruff, TypeScript/React apps, FastAPI, Docker, and GitHub Actions jobs that recompute published numbers.
+- **Performance debugging.** A documented fix for thread contention between NumPy and PyTorch, which cut dense query encoding from about 118 ms to 7.5 ms (see the [retrieval README](flagships/engineering-intelligence/README.md#a-performance-bug-found-along-the-way)).
 
-[Explore the recovered Phase 1 Python research lab](research/timesfm-phase1/), including the original baseline backtester, input handling, report generation and tests. The later TimesFM model study is documented separately. A [smaller synthetic forecasting example](research/README.md) illustrates rolling-origin evaluation.
+[Verification index](VERIFICATION.md) · [Portfolio website](https://maahithium.github.io/maahithium/)
 
-[Live portfolio website](https://maahithium.github.io/maahithium/)
-
-## Verification
-
-[Project evidence, reproducibility and limitations](VERIFICATION.md)
-
-[Demo tests](https://github.com/maahithium/maahithium/actions/workflows/demos.yml) · [Browser verification](https://github.com/maahithium/maahithium/actions/workflows/browser-demo.yml) · [Python evaluation](https://github.com/maahithium/maahithium/actions/workflows/python-example.yml) · [VIGIL build](https://github.com/maahithium/Vigil/actions/workflows/verify.yml) · [Research baseline CI](https://github.com/maahithium/maahithium/actions/workflows/timesfm-phase1.yml) · [Clarify emulator checks](https://github.com/maahithium/Clarify-beta/actions/runs/49581790122)
-
-I aim to make project scope, limitations and reproducibility clear. Public examples use synthetic data where appropriate; private application source, credentials and operational configuration are excluded.
-
-I am interested in engineering, software development and applied AI opportunities.
+I am looking for roles in machine-learning engineering, applied AI and software engineering.
