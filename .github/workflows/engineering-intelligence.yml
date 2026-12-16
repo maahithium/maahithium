@@ -1,0 +1,34 @@
+name: Engineering Intelligence checks
+on:
+  push:
+    branches: [main]
+    paths: ['flagships/engineering-intelligence/**','.github/workflows/engineering-intelligence.yml']
+  pull_request:
+    branches: [main]
+    paths: ['flagships/engineering-intelligence/**','.github/workflows/engineering-intelligence.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: flagships/engineering-intelligence
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest discover -s . -p 'test_*.py' -v
+      - run: python evaluate.py
+      - run: docker build -t ei-test .
+      - name: Smoke test the containerised API
+        run: |
+          set -euo pipefail
+          docker run -d --name ei-test -p 127.0.0.1:8000:8000 ei-test
+          trap 'docker logs ei-test; docker rm -f ei-test' EXIT
+          for i in {1..30}; do curl -fsS http://127.0.0.1:8000/health && break; sleep 1; done
+          curl -fsS -H 'Content-Type: application/json' -d '{"query":"temperature sensor measurement uncertainty","k":1}' http://127.0.0.1:8000/search | python -c 'import sys,json; x=json.load(sys.stdin); assert x["passages"][0]["id"]=="T01" and x["status"]=="retrieval_only"'
+          curl -fsS http://127.0.0.1:8000/ | grep -q 'Engineering Intelligence'

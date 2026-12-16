@@ -1,0 +1,62 @@
+[
+  {
+    "id": "P01",
+    "title": "Fictional pump vibration study",
+    "text": "In the simulated pump experiment, the vibration alert threshold is 4.5 mm/s RMS. The acquisition interval is 10 seconds. These are invented test settings, not operating guidance."
+  },
+  {
+    "id": "P02",
+    "title": "Fictional pump inspection record",
+    "text": "The synthetic pump P-17 was removed from the virtual test rig after the simulated bearing temperature reached 82 degrees Celsius. The record contains no real maintenance action."
+  },
+  {
+    "id": "T01",
+    "title": "Fictional temperature sensor specification",
+    "text": "The virtual temperature sensor has a stated measurement uncertainty of plus or minus 0.4 degrees Celsius. The fictional calibration reference is REF-T42."
+  },
+  {
+    "id": "T02",
+    "title": "Fictional temperature logging policy",
+    "text": "Temperature logging in this sample simulation uses a sampling interval of 30 seconds. The example record retention period is 14 days."
+  },
+  {
+    "id": "B01",
+    "title": "Fictional battery test report",
+    "text": "The synthetic battery capacity test began at 90 percent state of charge. Its final reported capacity was 4.2 ampere-hours. No real battery was tested."
+  },
+  {
+    "id": "B02",
+    "title": "Fictional battery data schema",
+    "text": "The battery data fixture records timestamp, voltage, current, and state of charge. Each row contains a run identifier. Missing current values are represented by null."
+  },
+  {
+    "id": "F01",
+    "title": "Fictional fatigue experiment",
+    "text": "The virtual fatigue study used 12 synthetic specimens. The example loading frequency was 5 Hz. The result file records cycles to failure."
+  },
+  {
+    "id": "F02",
+    "title": "Fictional fatigue split protocol",
+    "text": "The synthetic fatigue prediction study separates training and testing by specimen identifier. Measurements from one specimen must not appear in both partitions."
+  },
+  {
+    "id": "M01",
+    "title": "Fictional motor telemetry fixture",
+    "text": "The virtual motor signal is sampled at 800 Hz. The synthetic accelerometer channel is labelled accel_x. The sample data use dimensionless amplitudes."
+  },
+  {
+    "id": "M02",
+    "title": "Fictional motor anomaly dataset",
+    "text": "The virtual motor dataset contains 120 labelled windows, including 30 simulated anomalies. The test labels remain separate from threshold selection."
+  },
+  {
+    "id": "Q01",
+    "title": "Fictional quality review policy",
+    "text": "An example observation with missing provenance receives the status review_required. A reviewer records an acceptance or rejection decision before export."
+  },
+  {
+    "id": "Q02",
+    "title": "Fictional release checklist",
+    "text": "The example release checklist requires an automated test report, a dependency lockfile and a recorded reviewer decision. A failing test blocks release."
+  }
+]
