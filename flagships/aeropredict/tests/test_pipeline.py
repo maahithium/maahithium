@@ -28,3 +28,17 @@ def test_run_report_and_verify(synthetic_dir, tmp_path):
     verify_args = ["--data-dir", str(synthetic_dir), "--results", str(out), "--subset", "FD001", "--seed", "1"]
     assert verify.main([*verify_args, "--models", "ridge", "cnn"]) == 0
     assert verify.main([*verify_args, "--models", "gbt"]) == 1  # no committed gbt result
+
+
+def test_ablation_writes_every_variant(synthetic_dir, tmp_path):
+    from aeropredict import ablation
+
+    out = tmp_path / "ablation"
+    assert (
+        ablation.main(["--data-dir", str(synthetic_dir), "--out", str(out), "--subsets", "FD001", "--seeds", "0", "1"])
+        == 0
+    )
+    records = [json.loads(line) for line in (out / "ablation.jsonl").read_text().splitlines()]
+    assert {r["variant"] for r in records} == set(ablation.VARIANTS)
+    assert len(records) == 2 * len(ablation.VARIANTS)
+    assert "shuffled_labels" in (out / "ablation.md").read_text()

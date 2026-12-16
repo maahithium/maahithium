@@ -60,10 +60,21 @@ def _stack(engines, ids, normaliser, window, cap):
     return np.concatenate(xs), np.concatenate(cs), np.concatenate(ys)
 
 
-def prepare(subset: Subset, seed: int, window: int, cap: float, val_fraction: float = 0.2) -> Prepared:
-    """Split training engines, fit normalisation on the training part, build windows."""
+def prepare(
+    subset: Subset,
+    seed: int,
+    window: int,
+    cap: float,
+    val_fraction: float = 0.2,
+    n_conditions: int | None = None,
+) -> Prepared:
+    """Split training engines, fit normalisation on the training part, build windows.
+
+    ``n_conditions`` overrides the subset's number of operating conditions; the
+    ablation passes 1 to measure what per-condition normalisation contributes.
+    """
     train_ids, val_ids = split_engines(subset.train, val_fraction, seed)
-    normaliser = ConditionNormaliser(N_CONDITIONS[subset.name], seed=seed)
+    normaliser = ConditionNormaliser(n_conditions or N_CONDITIONS[subset.name], seed=seed)
     normaliser.fit({i: subset.train[i] for i in train_ids})
     x_tr, c_tr, y_tr = _stack(subset.train, train_ids, normaliser, window, cap)
     x_va, c_va, y_va = _stack(subset.train, val_ids, normaliser, window, cap)
