@@ -28,11 +28,7 @@ def main(argv=None) -> int:
     parser.add_argument("--tolerance", type=float, default=0.05, help="allowed test RMSE difference, cycles")
     args = parser.parse_args(argv)
 
-    committed = {
-        r["model"]: r
-        for r in load_runs(args.results / "runs.jsonl")
-        if r["subset"] == args.subset and r["seed"] == args.seed
-    }
+    committed = {r["model"]: r for r in load_runs(args.results / args.subset / "runs.jsonl") if r["seed"] == args.seed}
     data = prepare(load_subset(args.data_dir, args.subset), args.seed, DEFAULT_WINDOW, DEFAULT_CAP)
     failures = 0
     for model in args.models:

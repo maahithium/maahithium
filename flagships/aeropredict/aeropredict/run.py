@@ -108,7 +108,7 @@ def evaluate(model_name: str, data: Prepared, seed: int, cap: float, max_epochs:
     return record, test_pred
 
 
-def environment(args) -> dict:
+def environment(args, subset: str) -> dict:
     try:
         commit = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
     except (OSError, subprocess.CalledProcessError):
@@ -128,8 +128,8 @@ def environment(args) -> dict:
         "window": args.window,
         "rul_cap": args.cap,
         "max_epochs": args.max_epochs,
+        "subset": subset,
         "seeds": args.seeds,
-        "subsets": args.subsets,
         "models": args.models,
     }
 
@@ -154,14 +154,15 @@ def main(argv=None) -> int:
     torch.use_deterministic_algorithms(True)
     if args.download:
         download(args.data_dir)
-    args.out.mkdir(parents=True, exist_ok=True)
 
-    runs_path, preds_path = args.out / "runs.jsonl", args.out / "predictions.csv"
-    with open(runs_path, "w") as runs, open(preds_path, "w", newline="") as preds:
-        writer = csv.writer(preds)
-        writer.writerow(["subset", "seed", "model", "engine", "true_rul", "predicted_rul"])
-        for name in args.subsets:
-            subset = load_subset(args.data_dir, name)
+    # One folder per subset, so re-running one subset leaves the others intact.
+    for name in args.subsets:
+        folder = args.out / name
+        folder.mkdir(parents=True, exist_ok=True)
+        subset = load_subset(args.data_dir, name)
+        with open(folder / "runs.jsonl", "w") as runs, open(folder / "predictions.csv", "w", newline="") as preds:
+            writer = csv.writer(preds)
+            writer.writerow(["subset", "seed", "model", "engine", "true_rul", "predicted_rul"])
             for seed in args.seeds:
                 data = prepare(subset, seed, args.window, args.cap)
                 for model_name in args.models:
@@ -182,7 +183,7 @@ def main(argv=None) -> int:
                         f"test_rmse={record['test']['rmse']:6.2f} fit={record['fit_seconds']}s",
                         flush=True,
                     )
-    (args.out / "environment.json").write_text(json.dumps(environment(args), indent=2) + "\n")
+        (folder / "environment.json").write_text(json.dumps(environment(args, name), indent=2) + "\n")
     return 0
 
 

@@ -10,15 +10,15 @@ def test_run_report_and_verify(synthetic_dir, tmp_path):
     args = ["--data-dir", str(synthetic_dir), "--out", str(out), "--subsets", "FD001"]
     assert run.main([*args, "--seeds", "0", "1", "--models", "constant", "ridge", "cnn", "--max-epochs", "2"]) == 0
 
-    runs = [json.loads(line) for line in (out / "runs.jsonl").read_text().splitlines()]
+    runs = [json.loads(line) for line in (out / "FD001" / "runs.jsonl").read_text().splitlines()]
     assert len(runs) == 6
     for record in runs:
         assert record["train_engines"] + record["val_engines"] == 12
         assert record["test_engines"] == 6
         assert set(record["test"]) == {"rmse", "mae", "bias", "nasa_score"}
-    env = json.loads((out / "environment.json").read_text())
-    assert env["dataset_sha256"] and env["seeds"] == [0, 1]
-    assert len((out / "predictions.csv").read_text().splitlines()) == 1 + 6 * 6
+    env = json.loads((out / "FD001" / "environment.json").read_text())
+    assert env["dataset_sha256"] and env["seeds"] == [0, 1] and env["subset"] == "FD001"
+    assert len((out / "FD001" / "predictions.csv").read_text().splitlines()) == 1 + 6 * 6
 
     assert report.main(["--results", str(out)]) == 0
     summary = (out / "summary.md").read_text()
