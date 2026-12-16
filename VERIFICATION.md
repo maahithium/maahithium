@@ -27,7 +27,7 @@ Each results folder records the code commit, library versions and dataset hash. 
 | Backtester (TimesFM Phase 1) | 14 unit tests and a synthetic-data run | [timesfm-phase1.yml](https://github.com/maahithium/maahithium/actions/workflows/timesfm-phase1.yml) |
 | VIBRA-BONE identifiability example | 5 unit tests and the numerical experiment | [inverse-example.yml](https://github.com/maahithium/maahithium/actions/workflows/inverse-example.yml) |
 | Browser demos | Node tests; Playwright navigation, CSV export and layout checks | [demos.yml](https://github.com/maahithium/maahithium/actions/workflows/demos.yml), [browser-demo.yml](https://github.com/maahithium/maahithium/actions/workflows/browser-demo.yml) |
-| Clarify | Server and Firestore-emulator tests on the [PR #23](https://github.com/maahithium/Clarify-beta/pull/23) branch | [Clarify Actions](https://github.com/maahithium/Clarify-beta/actions) |
+| Clarify | Lint, 11 server unit tests, quota tests and 22 Firestore rules and seed tests in the emulator, on the [PR #23](https://github.com/maahithium/Clarify-beta/pull/23) branch | [Clarify Actions](https://github.com/maahithium/Clarify-beta/actions) |
 
 ## Not independently verifiable
 
