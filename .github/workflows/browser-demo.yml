@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
     paths: ['index.html','demos/**','vigil/**','.github/workflows/browser-demo.yml']
+  pull_request:
+    branches: [main]
+    paths: ['index.html','demos/**','vigil/**','.github/workflows/browser-demo.yml']
 permissions:
   contents: read
 jobs:

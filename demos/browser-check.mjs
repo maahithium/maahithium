@@ -7,9 +7,9 @@ try {
   const errors=[];
   page.on("pageerror",err=>errors.push(err.message));
   await page.goto("http://127.0.0.1:8000/");
-  assert.match(await page.locator("h1").textContent(), /Building systems/);
+  assert.match(await page.locator("h1").textContent(), /Maahith Malhotra/);
   assert.equal(await page.locator("article.project").count(), 8);
-  await page.getByRole("heading",{name:"VIBRA-BONE 3.2",exact:true}).waitFor();
+  await page.getByRole("heading",{name:"AeroPredict",exact:true}).waitFor();
   assert.equal(await page.locator("img").count(), 0);
   for (const href of await page.locator("a[href]").evaluateAll(nodes=>nodes.map(n=>n.href))) {
     const url = new URL(href);

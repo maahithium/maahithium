@@ -50,6 +50,11 @@ class InputBoundaryTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'booleans'):
             simulate(self.prices, pd.Series(1, index=self.prices.index))
 
+    def test_non_integer_windows_raise_value_error(self):
+        for kwargs in ({'ma_window': '200'}, {'mom_window': 6.5}, {'ma_window': None}):
+            with self.assertRaisesRegex(ValueError, 'integers'):
+                momentum_signal(self.prices, **kwargs)
+
     def test_nondefault_index_preserved(self):
         prices = self.prices.set_index(pd.Index(range(1000, 1600)))
         result = simulate(prices, pd.Series(True, index=prices.index))

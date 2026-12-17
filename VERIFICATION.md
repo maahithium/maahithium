@@ -1,21 +1,39 @@
-# Verification and reproducibility
+# Verification index
 
-A selected evidence index for the portfolio. A successful build or test run establishes the checks executed in that environment, not a production certification or a guarantee of correctness. Synthetic data and private-project case studies are labelled accordingly.
+Where to check each claim in this portfolio, and what each check does and does not cover.
 
-| Project | Inspectable evidence | Scope |
+## Recomputed in CI
+
+These GitHub Actions jobs download public data and recompute numbers that are committed in the repository. A job fails if a result differs from the committed value by more than its tolerance.
+
+| Project | What CI recomputes | Tolerance | Workflow |
+|---|---|---|---|
+| AeroPredict | FD001 and FD004 test RMSE for the constant, ridge and gradient-boosted tree models, seed 0, from the NASA archive (SHA-256 checked) | 0.05 cycles | [aeropredict.yml](https://github.com/maahithium/maahithium/actions/workflows/aeropredict.yml) |
+| Hybrid retrieval | SciFact nDCG@10 for BM25 (with and without stemming), dense and hybrid retrieval, using the pinned encoder revision | 0.002 | [engineering-intelligence.yml](https://github.com/maahithium/maahithium/actions/workflows/engineering-intelligence.yml) |
+
+The remaining results were produced locally with the commands in each README:
+
+- AeroPredict: the other seeds and subsets, and the CNN and LSTM runs.
+- Hybrid retrieval: the other datasets, and cross-encoder re-ranking.
+
+Each results folder records the code commit, library versions and dataset hash. On the same library versions, reruns matched the committed numbers exactly, including the PyTorch models.
+
+## Tested in CI
+
+| Project | Checks | Workflow |
 |---|---|---|
-| VIGIL | [Source](https://github.com/maahithium/Vigil) · [Locked build and tests](https://github.com/maahithium/Vigil/actions/runs/49695545880) · [Live simulation](https://maahithium.github.io/maahithium/vigil/) | Educational telemetry simulation; not clinical or flight validation |
-| VIBRA-BONE | [Numerical example](research/vibra-identifiability/) · [Five tests and numerical experiment](https://github.com/maahithium/maahithium/actions/runs/49587038866) | New reproducible example of the documented inverse model; original 416-mission benchmark not rerun |
-| TimesFM research | [Recovered original baseline and subsequent improvements](research/timesfm-phase1/) · [13 tests and synthetic run](https://github.com/maahithium/maahithium/actions/runs/49600591509) | No live trading or TimesFM inference; later original study results are reported separately |
-| Clarify | [Public source](https://github.com/maahithium/Clarify-beta) · [Backend candidate](https://github.com/maahithium/Clarify-beta/pull/23) · [Integration checks](https://github.com/maahithium/Clarify-beta/actions/runs/49600724920) | Candidate only; isolated emulator checks, no production enablement |
-| MarineScope / StoryTrail | [Case studies](PROJECTS.md) · [Browser examples](https://maahithium.github.io/maahithium/demos/) · [Browser checks](https://github.com/maahithium/maahithium/actions/runs/49587152753) | Synthetic public companions; original application sources are private |
-| FigDock | [Case study](PROJECTS.md#figdock--small-business-financial-software) | Internal testing; no production or independent acceptance claim |
-| Chuck | [Inference observation](research/CHUCK.md) | Historical reported measurement and proposed benchmark protocol; not a new measurement |
+| VIGIL | 13 unit tests, type check, production build | [Vigil verify.yml](https://github.com/maahithium/Vigil/actions/workflows/verify.yml) |
+| Tool-call harness | 8 unit tests and an oracle run (no model) | [agent-reliability.yml](https://github.com/maahithium/maahithium/actions/workflows/agent-reliability.yml) |
+| Backtester (TimesFM Phase 1) | 14 unit tests and a synthetic-data run | [timesfm-phase1.yml](https://github.com/maahithium/maahithium/actions/workflows/timesfm-phase1.yml) |
+| VIBRA-BONE identifiability example | 5 unit tests and the numerical experiment | [inverse-example.yml](https://github.com/maahithium/maahithium/actions/workflows/inverse-example.yml) |
+| Browser demos | Node tests; Playwright navigation, CSV export and layout checks | [demos.yml](https://github.com/maahithium/maahithium/actions/workflows/demos.yml), [browser-demo.yml](https://github.com/maahithium/maahithium/actions/workflows/browser-demo.yml) |
+| Clarify | Lint, 11 server unit tests, quota tests and 22 Firestore rules and seed tests in the emulator, on the [PR #23](https://github.com/maahithium/Clarify-beta/pull/23) branch | [Clarify Actions](https://github.com/maahithium/Clarify-beta/actions) |
 
-## Public infrastructure
+## Not independently verifiable
 
-- [Public repository history and deployed-link audit](https://github.com/maahithium/maahithium/actions/runs/49652591919): Gitleaks scan of four active public repositories and HTTP/content checks of the portfolio and policy pages. A negative scan does not guarantee the absence of secrets.
-- [Latest portfolio workflows](https://github.com/maahithium/maahithium/actions): ongoing checks as the source changes.
-- [Current VIGIL build provenance](https://maahithium.github.io/maahithium/vigil/SOURCE.txt): source revision of the deployed static simulation.
+- **Earlier research results** in [RESEARCH.md](RESEARCH.md): the TimesFM study, the VIBRA-BONE mission benchmark and the Chuck throughput run. They come from my own records, and the code or raw outputs are not public.
+- **MarineScope, StoryTrail and FigDock.** Their repositories are private. The [case studies](PROJECTS.md) describe them, and the [browser demos](demos/) are separate, simplified reimplementations.
 
-Run instructions are in each public example's README. The portfolio website has no live AI credentials or access to private operational systems.
+## Security checks
+
+[history-audit.yml](https://github.com/maahithium/maahithium/actions/workflows/history-audit.yml) runs Gitleaks over the full history of the public repositories and checks that the deployed pages respond. A clean scan does not prove that no secrets exist.
