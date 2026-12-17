@@ -1,28 +1,28 @@
 # Maahith Malhotra
 
-I build and evaluate machine-learning and software systems. The two projects below run on public data, have tests and CI, and publish their results with the code that produced them. On every change to a project, CI downloads its data and recomputes part of its benchmark.
+I build and evaluate machine-learning and software systems. The two projects below each have their own repository, run on public data, have tests and CI, and publish their results with the code that produced them. On every change to a project, CI downloads its data and recomputes part of its benchmark.
 
 ## Machine learning projects
 
-### [AeroPredict: remaining-useful-life prediction on NASA C-MAPSS](flagships/aeropredict/)
+### [AeroPredict: remaining-useful-life prediction on NASA C-MAPSS](https://github.com/maahithium/cmapss-rul-benchmark)
 
-[![AeroPredict CI](https://github.com/maahithium/maahithium/actions/workflows/aeropredict.yml/badge.svg)](https://github.com/maahithium/maahithium/actions/workflows/aeropredict.yml)
+[![AeroPredict CI](https://github.com/maahithium/cmapss-rul-benchmark/actions/workflows/ci.yml/badge.svg)](https://github.com/maahithium/cmapss-rul-benchmark/actions/workflows/ci.yml)
 
 I compare five models on all four turbofan subsets, with 5 seeds each and engine-level validation splits. Gradient-boosted trees on window features reach a test RMSE of **12.0 / 13.0 / 12.7 / 13.9 cycles** (FD001–FD004). They beat a 1D CNN and an LSTM on every subset, and train 7 to 41 times faster. An ablation shows that normalising sensors per operating condition drives most of the FD002/FD004 result (RMSE 16.5 → 13.0 and 18.7 → 13.9). As a leakage check, a model trained on shuffled labels scores no better than the constant baseline.
 
-![Predicted against true remaining life for each test engine, one panel per subset](flagships/aeropredict/results/figures/predictions.png)
+![Predicted against true remaining life for each test engine, one panel per subset](https://raw.githubusercontent.com/maahithium/cmapss-rul-benchmark/main/results/figures/predictions.png)
 
-`Python` `PyTorch` `scikit-learn` · [method and findings](flagships/aeropredict/) · [full results](flagships/aeropredict/results/summary.md)
+`Python` `PyTorch` `scikit-learn` · [repository](https://github.com/maahithium/cmapss-rul-benchmark) · [full results](https://github.com/maahithium/cmapss-rul-benchmark/blob/main/results/summary.md)
 
-### [Hybrid retrieval evaluated on BEIR](flagships/engineering-intelligence/)
+### [Hybrid retrieval evaluated on BEIR](https://github.com/maahithium/beir-hybrid-retrieval)
 
-[![Hybrid retrieval CI](https://github.com/maahithium/maahithium/actions/workflows/engineering-intelligence.yml/badge.svg)](https://github.com/maahithium/maahithium/actions/workflows/engineering-intelligence.yml)
+[![Hybrid retrieval CI](https://github.com/maahithium/beir-hybrid-retrieval/actions/workflows/ci.yml/badge.svg)](https://github.com/maahithium/beir-hybrid-retrieval/actions/workflows/ci.yml)
 
-This search engine combines BM25 (SQLite FTS5), MiniLM embeddings, reciprocal-rank fusion and cross-encoder re-ranking. I scored it on four BEIR test sets, 2,677 queries in total. Hybrid search beats BM25 on all four, by **+0.03 to +0.12 nDCG@10** (paired permutation tests, p ≤ 0.015). Re-ranking the hybrid results with a cross-encoder made queries 12 to 174 times slower and never improved nDCG@10. Metrics are checked against `pytrec_eval`. The project also includes a FastAPI service and a Docker image.
+This search engine combines BM25 (SQLite FTS5), MiniLM embeddings, reciprocal-rank fusion and cross-encoder re-ranking. I scored it on four BEIR test sets, 2,677 queries in total. Hybrid search beats BM25 on all four, by **+0.03 to +0.12 nDCG@10** (paired permutation tests, p ≤ 0.015). Re-ranking the hybrid results with a cross-encoder made queries 12 to 189 times slower and never improved nDCG@10. Metrics are checked against `pytrec_eval`. The project also includes a FastAPI service and a Docker image.
 
-![nDCG@10 against median query latency for six retrieval methods on four datasets](flagships/engineering-intelligence/results/figures/quality_latency.png)
+![nDCG@10 against median query latency for six retrieval methods on four datasets](https://raw.githubusercontent.com/maahithium/beir-hybrid-retrieval/main/results/figures/quality_latency.png)
 
-`Python` `sentence-transformers` `FastAPI` `Docker` · [method and findings](flagships/engineering-intelligence/) · [full results](flagships/engineering-intelligence/results/summary.md)
+`Python` `sentence-transformers` `FastAPI` `Docker` · [repository](https://github.com/maahithium/beir-hybrid-retrieval) · [full results](https://github.com/maahithium/beir-hybrid-retrieval/blob/main/results/summary.md)
 
 ## Software projects
 
@@ -44,7 +44,7 @@ In progress: a [tool-call evaluation harness](flagships/agent-reliability/) for 
 - **Experimental design.** Splits by engine and by query, multiple seeds, ablations, a shuffled-label leakage control, bootstrap confidence intervals and paired permutation tests.
 - **Machine learning.** PyTorch sequence models, gradient boosting, and sparse, dense and hybrid retrieval with cross-encoder re-ranking.
 - **Software engineering.** Python packages with pytest and ruff, TypeScript/React apps, FastAPI, Docker, and GitHub Actions jobs that recompute published numbers.
-- **Performance debugging.** A documented fix for thread contention between NumPy and PyTorch, which cut dense query encoding from about 118 ms to 7.5 ms (see the [retrieval README](flagships/engineering-intelligence/README.md#a-performance-bug-found-along-the-way)).
+- **Performance debugging.** A documented fix for thread contention between NumPy and PyTorch, which cut dense query encoding from about 118 ms to 7.5 ms (see the [retrieval README](https://github.com/maahithium/beir-hybrid-retrieval#a-performance-bug-found-along-the-way)).
 
 [Verification index](VERIFICATION.md) · [Portfolio website](https://maahithium.github.io/maahithium/)
 

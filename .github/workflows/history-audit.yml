@@ -16,7 +16,7 @@ jobs:
         run: |
           docker pull ghcr.io/gitleaks/gitleaks:v8.30.0
           result=0
-          for repo in Clarify-beta Vigil FigDock-Legal maahithium; do
+          for repo in Clarify-beta Vigil FigDock-Legal maahithium cmapss-rul-benchmark beir-hybrid-retrieval; do
             scan="$RUNNER_TEMP/$repo.git"
             if ! git clone --quiet --mirror "https://github.com/maahithium/$repo.git" "$scan"; then
               echo "$repo: clone failed"

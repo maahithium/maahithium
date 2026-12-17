@@ -8,15 +8,15 @@ These GitHub Actions jobs download public data and recompute numbers that are co
 
 | Project | What CI recomputes | Tolerance | Workflow |
 |---|---|---|---|
-| AeroPredict | FD001 and FD004 test RMSE for the constant, ridge and gradient-boosted tree models, seed 0, from the NASA archive (SHA-256 checked) | 0.05 cycles | [aeropredict.yml](https://github.com/maahithium/maahithium/actions/workflows/aeropredict.yml) |
-| Hybrid retrieval | SciFact nDCG@10 for BM25 (with and without stemming), dense and hybrid retrieval, using the pinned encoder revision | 0.002 | [engineering-intelligence.yml](https://github.com/maahithium/maahithium/actions/workflows/engineering-intelligence.yml) |
+| AeroPredict | FD001 and FD004 test RMSE for the constant, ridge and gradient-boosted tree models, seed 0, from the NASA archive (SHA-256 checked) | 0.05 cycles | [cmapss-rul-benchmark CI](https://github.com/maahithium/cmapss-rul-benchmark/actions/workflows/ci.yml) |
+| Hybrid retrieval | SciFact nDCG@10 for BM25 (with and without stemming), dense and hybrid retrieval, using the pinned encoder revision | 0.002 | [beir-hybrid-retrieval CI](https://github.com/maahithium/beir-hybrid-retrieval/actions/workflows/ci.yml) |
 
 The remaining results were produced locally with the commands in each README:
 
 - AeroPredict: the other seeds and subsets, and the CNN and LSTM runs.
 - Hybrid retrieval: the other datasets, and cross-encoder re-ranking.
 
-Each results folder records the code commit, library versions and dataset hash. On the same library versions, reruns matched the committed numbers exactly, including the PyTorch models.
+Each results folder records the code commit, library versions and dataset hash. On the same library versions, reruns matched the committed numbers exactly, including the PyTorch models. When the two projects moved to their own repositories, I reran every AeroPredict run and every retrieval method there. All accuracy metrics and predictions matched the earlier runs exactly; only timings changed.
 
 ## Tested in CI
 
