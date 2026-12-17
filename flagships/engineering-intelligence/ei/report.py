@@ -147,6 +147,52 @@ def render(summaries, per_query, env) -> str:
     return "\n".join(lines)
 
 
+SHORT = {
+    "bm25_nostem": "BM25, no stemming",
+    "bm25": "BM25",
+    "dense": "Dense",
+    "hybrid": "Hybrid",
+    "bm25+ce": "BM25 + cross-encoder",
+    "hybrid+ce": "Hybrid + cross-encoder",
+}
+MARKERS = {"bm25_nostem": "v", "bm25": "o", "dense": "s", "hybrid": "*", "bm25+ce": "^", "hybrid+ce": "D"}
+
+
+def quality_latency_figure(summaries, path: Path) -> None:
+    """nDCG@10 against median query latency, one panel per dataset."""
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    fig, axes = plt.subplots(1, len(summaries), figsize=(3.3 * len(summaries), 3.4), squeeze=False)
+    for ax, summary in zip(axes[0], summaries, strict=True):
+        for method, label in SHORT.items():
+            scores = summary["methods"].get(method)
+            if scores is None:
+                continue
+            ax.scatter(
+                max(scores["latency"]["p50_ms"], 0.1),
+                scores["ndcg@10"],
+                marker=MARKERS[method],
+                s=110 if method == "hybrid" else 45,
+                label=label,
+                zorder=3,
+            )
+        ax.set_xscale("log")
+        ax.set_title(f"{summary['dataset']} ({summary['queries']:,} queries)", fontsize=9)
+        ax.set_xlabel("Median latency per query (ms, log scale)", fontsize=8)
+        ax.grid(alpha=0.3, which="both")
+        ax.tick_params(labelsize=8)
+    axes[0][0].set_ylabel("nDCG@10 (higher is better)", fontsize=8)
+    handles, labels = axes[0][0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="lower center", ncol=len(labels), fontsize=8, frameon=False)
+    fig.tight_layout(rect=(0, 0.08, 1, 1))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(path, dpi=120)
+    plt.close(fig)
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--results", type=Path, default=Path("results"))
@@ -155,7 +201,10 @@ def main(argv=None) -> int:
     if not summaries:
         parser.error(f"No */metrics.json under {args.results}")
     env = json.loads(next(args.results.glob("*/environment.json")).read_text())
-    (args.results / "summary.md").write_text(render(summaries, per_query, env))
+    quality_latency_figure(summaries, args.results / "figures" / "quality_latency.png")
+    body = render(summaries, per_query, env)
+    body += "\n![nDCG@10 against median latency](figures/quality_latency.png)\n"
+    (args.results / "summary.md").write_text(body)
     return 0
 
 

@@ -85,6 +85,7 @@ def test_report_and_verify_round_trip(beir_dir, tmp_path, monkeypatch):
     assert report.main(["--results", str(tmp_path / "results")]) == 0
     summary = (tmp_path / "results" / "summary.md").read_text()
     assert "BM25 (Porter stemming)" in summary and "| tiny |" in summary
+    assert (tmp_path / "results" / "figures" / "quality_latency.png").stat().st_size > 0
 
     monkeypatch.setattr(verify, "download", lambda name, data_dir: beir_dir)
     monkeypatch.setattr(verify, "CHECKSUMS", {"tiny": "unused"})

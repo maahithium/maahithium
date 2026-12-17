@@ -21,7 +21,7 @@ The full tables, with MAE, the PHM08 (NASA) score, validation RMSE and fit times
 
 ### Findings
 
-1. **Gradient-boosted trees on hand-built window features beat both neural networks on every subset.** The margin over the LSTM is 1.3 to 2.7 cycles. The trees also train 7 to 40 times faster on CPU: 2–3 s per fit, against 15–33 s for the CNN and 46–119 s for the LSTM.
+1. **Gradient-boosted trees on hand-built window features beat both neural networks on every subset.** The margin over the LSTM is 1.3 to 2.7 cycles. The trees also train 7 to 41 times faster on CPU: 2–3 s per fit, against 15–33 s for the CNN and 46–119 s for the LSTM.
 2. **Normalising sensors per operating condition matters most on FD002 and FD004.** These subsets mix six altitude/Mach/throttle settings. With one pooled normalisation, the trees score 16.51 on FD002 and 18.71 on FD004. With per-condition normalisation they score 12.95 and 13.87. On FD001 and FD003 there is only one condition, so the two variants are identical. See [`results/ablation.md`](results/ablation.md).
 3. **Engine age is a small but real signal.** Removing the current-cycle feature adds 0.7 to 1.1 RMSE.
 4. **Errors are smallest near failure.** Below 25 remaining cycles the mean absolute error is 2.7 to 5.2 cycles. That is the range where maintenance decisions are made. The largest errors, 10.6 to 16.1 cycles, fall between 50 and 99 remaining cycles.

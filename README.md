@@ -1,20 +1,28 @@
 # Maahith Malhotra
 
-I build and evaluate machine-learning and software systems. The two projects below run on public data, have tests and CI, and publish their results with the code that produced them. CI downloads the data and recomputes part of each benchmark on every change.
+I build and evaluate machine-learning and software systems. The two projects below run on public data, have tests and CI, and publish their results with the code that produced them. On every change to a project, CI downloads its data and recomputes part of its benchmark.
 
 ## Machine learning projects
 
 ### [AeroPredict: remaining-useful-life prediction on NASA C-MAPSS](flagships/aeropredict/)
 
-I compare five models on all four turbofan subsets, with 5 seeds each and engine-level validation splits. Gradient-boosted trees on window features reach a test RMSE of **12.0 / 13.0 / 12.7 / 13.9 cycles** (FD001–FD004). They beat a 1D CNN and an LSTM on every subset, and train 7 to 40 times faster. An ablation shows that normalising sensors per operating condition drives most of the FD002/FD004 result (RMSE 16.5 → 13.0 and 18.7 → 13.9). As a leakage check, a model trained on shuffled labels scores no better than the constant baseline.
+[![AeroPredict CI](https://github.com/maahithium/maahithium/actions/workflows/aeropredict.yml/badge.svg)](https://github.com/maahithium/maahithium/actions/workflows/aeropredict.yml)
 
-`Python` `PyTorch` `scikit-learn` · [results](flagships/aeropredict/results/summary.md) · [CI](https://github.com/maahithium/maahithium/actions/workflows/aeropredict.yml)
+I compare five models on all four turbofan subsets, with 5 seeds each and engine-level validation splits. Gradient-boosted trees on window features reach a test RMSE of **12.0 / 13.0 / 12.7 / 13.9 cycles** (FD001–FD004). They beat a 1D CNN and an LSTM on every subset, and train 7 to 41 times faster. An ablation shows that normalising sensors per operating condition drives most of the FD002/FD004 result (RMSE 16.5 → 13.0 and 18.7 → 13.9). As a leakage check, a model trained on shuffled labels scores no better than the constant baseline.
+
+![Predicted against true remaining life for each test engine, one panel per subset](flagships/aeropredict/results/figures/predictions.png)
+
+`Python` `PyTorch` `scikit-learn` · [method and findings](flagships/aeropredict/) · [full results](flagships/aeropredict/results/summary.md)
 
 ### [Hybrid retrieval evaluated on BEIR](flagships/engineering-intelligence/)
 
-This search engine combines BM25 (SQLite FTS5), MiniLM embeddings, reciprocal-rank fusion and cross-encoder re-ranking. I scored it on four BEIR test sets, 2,677 queries in total. Hybrid search beats BM25 on all four, by **+0.03 to +0.12 nDCG@10** (paired permutation tests, p ≤ 0.015). Adding a cross-encoder on top made queries 12 to 170 times slower and did not improve results. Metrics are checked against `pytrec_eval`. The project also includes a FastAPI service and a Docker image.
+[![Hybrid retrieval CI](https://github.com/maahithium/maahithium/actions/workflows/engineering-intelligence.yml/badge.svg)](https://github.com/maahithium/maahithium/actions/workflows/engineering-intelligence.yml)
 
-`Python` `sentence-transformers` `FastAPI` `Docker` · [results](flagships/engineering-intelligence/results/summary.md) · [CI](https://github.com/maahithium/maahithium/actions/workflows/engineering-intelligence.yml)
+This search engine combines BM25 (SQLite FTS5), MiniLM embeddings, reciprocal-rank fusion and cross-encoder re-ranking. I scored it on four BEIR test sets, 2,677 queries in total. Hybrid search beats BM25 on all four, by **+0.03 to +0.12 nDCG@10** (paired permutation tests, p ≤ 0.015). Re-ranking the hybrid results with a cross-encoder made queries 12 to 174 times slower and never improved nDCG@10. Metrics are checked against `pytrec_eval`. The project also includes a FastAPI service and a Docker image.
+
+![nDCG@10 against median query latency for six retrieval methods on four datasets](flagships/engineering-intelligence/results/figures/quality_latency.png)
+
+`Python` `sentence-transformers` `FastAPI` `Docker` · [method and findings](flagships/engineering-intelligence/) · [full results](flagships/engineering-intelligence/results/summary.md)
 
 ## Software projects
 
@@ -24,8 +32,8 @@ This search engine combines BM25 (SQLite FTS5), MiniLM embeddings, reciprocal-ra
 | **[Clarify](https://github.com/maahithium/Clarify-beta)** | Barcode-based UK recycling guidance with Firebase and optional AI tips | JavaScript/React source. [PR #23](https://github.com/maahithium/Clarify-beta/pull/23) adds Firestore security rules with 22 emulator tests and a server-side AI proxy with daily quotas |
 | **[MarineScope](PROJECTS.md#marinescope--human-reviewed-underwater-video-analysis)** | Underwater video review: a multimodal model proposes sightings, a person accepts or rejects them | Private repository; [case study](PROJECTS.md#marinescope--human-reviewed-underwater-video-analysis) and [browser demo](demos/) |
 | **[StoryTrail](PROJECTS.md#storytrail--location-aware-audio-experiences)** | Location-gated audio stories that account for GPS uncertainty | Private repository; [case study](PROJECTS.md#storytrail--location-aware-audio-experiences) and [browser demo](demos/) |
-| **[Tool-call harness](flagships/agent-reliability/)** | Scores a local LLM's JSON tool calls against a schema and an allow-listed sandbox | Python, 8 tests; harness only, no model results yet |
-| **[FigDock](PROJECTS.md#figdock--small-business-financial-software)** | Android bookkeeping app in Flutter | In development; [case study](PROJECTS.md#figdock--small-business-financial-software) |
+
+In progress: a [tool-call evaluation harness](flagships/agent-reliability/) for local LLMs (tested; no model results yet) and [FigDock](PROJECTS.md#figdock--small-business-financial-software), an Android bookkeeping app in Flutter.
 
 ## Research notes
 

@@ -75,3 +75,5 @@ first-stage retrieval. Re-ranking latency is measured on the first 30 queries.
 | Hybrid (RRF of BM25 + dense) | 119.4 / 181.0 | 109.7 / 156.5 | 8.8 / 15.4 | 19.9 / 27.2 |
 | BM25 + cross-encoder | 1813.8 / 1957.3 | 1443.0 / 1581.6 | 856.9 / 1803.7 | 1594.8 / 1680.2 |
 | Hybrid + cross-encoder | 1812.2 / 1959.4 | 1322.7 / 1572.3 | 1527.0 / 1601.4 | 1594.0 / 1631.5 |
+
+![nDCG@10 against median latency](figures/quality_latency.png)

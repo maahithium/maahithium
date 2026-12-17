@@ -28,6 +28,10 @@ Median CPU latency per query, in milliseconds, on an 8-core machine:
 | Hybrid | 20 | 9 | 110 | 119 |
 | Hybrid + cross-encoder | 1,594 | 1,527 | 1,323 | 1,812 |
 
+![nDCG@10 against median latency for each method and dataset](results/figures/quality_latency.png)
+
+Hybrid search (the star) is the best method, or within 0.002 of it, on every dataset at 9–119 ms per query. The cross-encoder variants take 0.9–1.8 s per query.
+
 The full report is in [`results/summary.md`](results/summary.md). It adds Recall@100, 95% bootstrap confidence intervals, paired permutation tests and 95th-percentile latencies.
 
 ### Findings
@@ -36,8 +40,8 @@ The full report is in [`results/summary.md`](results/summary.md). It adds Recall
    - Hybrid also beats dense retrieval on SciFact (+0.068) and NFCorpus (+0.038), with p < 0.001.
    - On FiQA and ArguAna the difference from dense is within noise (−0.002 and +0.012).
    - Hybrid is never significantly worse than either input.
-2. **Neither BM25 nor dense retrieval wins everywhere.** BM25 is better on SciFact. Dense is much better on FiQA and ArguAna, where queries and relevant documents share fewer exact words. Fusing their ranks avoids having to choose one per domain.
-3. **The cross-encoder helps BM25 but not hybrid search.** Re-ranking BM25's top 100 adds +0.027 to +0.094 on NFCorpus, FiQA and ArguAna. On NFCorpus and FiQA this matches the BEIR paper to within 0.003. Re-ranking the hybrid list, though, lowers nDCG@10 on ArguAna (−0.043, p < 0.001) and SciFact (−0.035, p = 0.020), and it makes each query 12 to 170 times slower. On this hardware and these datasets, I would ship hybrid search without the re-ranker.
+2. **Neither BM25 nor dense retrieval wins everywhere.** BM25 is better on SciFact. Dense is much better on FiQA and ArguAna, where queries and relevant documents share fewer exact words (see the FiQA caveat under [Limitations](#limitations)). Fusing their ranks avoids having to choose one per domain.
+3. **The cross-encoder helps BM25 but not hybrid search.** Re-ranking BM25's top 100 adds +0.027 to +0.094 on NFCorpus, FiQA and ArguAna. On NFCorpus and FiQA this matches the BEIR paper to within 0.003. Re-ranking the hybrid list, though, lowers nDCG@10 on ArguAna (−0.043, p < 0.001) and SciFact (−0.035, p = 0.020), and it makes each query 12 to 174 times slower. On this hardware and these datasets, I would ship hybrid search without the re-ranker.
 4. **Truncating the re-ranker input costs accuracy on long documents.** I capped query + document at 256 tokens to halve CPU cost. A SciFact rerun at 512 tokens raises BM25 + cross-encoder from 0.680 to 0.687 ([`results/ablations/`](results/ablations/)).
 5. **Porter stemming helps BM25 on every dataset,** by +0.006 to +0.017.
 
@@ -85,5 +89,6 @@ EI_CORPUS=data/scifact/corpus.jsonl EI_DENSE=1 uvicorn ei.api:app --port 8000   
 
 - Each dataset has 300 to 1,406 test queries. The NFCorpus and SciFact confidence intervals span about ±0.04, so differences smaller than that need the paired tests to interpret.
 - There was no hyperparameter tuning (BM25 parameters, RRF k, candidate depth). These are standard defaults.
+- **Possible training overlap on FiQA.** The dense model's fine-tuning data includes about 90,000 pairs from money.stackexchange.com ([`data_config.json`](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/blob/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/data_config.json) at the pinned revision). FiQA's corpus is Stack Exchange posts on investment ([BEIR paper](https://arxiv.org/abs/2104.08663), appendix D). Dense retrieval's +0.119 nDCG@10 lead over BM25 on FiQA may therefore partly reflect exposure to that forum rather than zero-shot generalisation. The BEIR relevance judgements themselves are not in the training data.
 - The dense model and re-ranker are small CPU models. Larger models score higher on BEIR but would change the latency trade-off.
 - BM25 over 57k FiQA documents takes about 90 ms per query, because FTS5 scores every document that matches any query term. A dedicated engine with dynamic pruning (Lucene, Tantivy) would be faster.
