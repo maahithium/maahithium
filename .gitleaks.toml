@@ -1,0 +1,14 @@
+# Gitleaks configuration for the history audit (.github/workflows/history-audit.yml).
+# All default rules apply. The only exception is one known false positive.
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+# The generic-api-key rule flags `key: cmapss-<sha256>` in the actions/cache step of the
+# C-MAPSS benchmark workflow (this repository's history and maahithium/cmapss-rul-benchmark).
+# The value is the published SHA-256 checksum of NASA's public CMAPSSData.zip archive, which
+# is also in aeropredict/data.py and the results summary. It is not a credential.
+description = "SHA-256 of the public NASA C-MAPSS archive, used as a cache key"
+regexTarget = "match"
+regexes = ['''cmapss-74bef434a34db25c7bf72e668ea4cd52afe5f2cf8e44367c55a82bfd91a5a34f''']

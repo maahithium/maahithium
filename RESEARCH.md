@@ -1,6 +1,6 @@
 # Earlier research notes
 
-This page describes earlier work. Some sections link to runnable code. In every other case, the numbers come from my own project records and have not been reproduced in this repository. For results that CI recomputes, see [AeroPredict](flagships/aeropredict/) and [hybrid retrieval](flagships/engineering-intelligence/).
+This page describes earlier work. Some sections link to runnable code. In every other case, the numbers come from my own project records and have not been reproduced in this repository. For results that CI recomputes, see [AeroPredict](https://github.com/maahithium/cmapss-rul-benchmark) and [hybrid retrieval](https://github.com/maahithium/beir-hybrid-retrieval).
 
 ## TimesFM — empirical forecast evaluation (2026)
 

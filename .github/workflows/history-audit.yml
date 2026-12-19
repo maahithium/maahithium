@@ -11,12 +11,16 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .gitleaks.toml
+          sparse-checkout-cone-mode: false
       - name: Scan visible history without printing matches
         shell: bash
         run: |
           docker pull ghcr.io/gitleaks/gitleaks:v8.30.0
           result=0
-          for repo in Clarify-beta Vigil FigDock-Legal maahithium; do
+          for repo in Clarify-beta Vigil FigDock-Legal maahithium cmapss-rul-benchmark beir-hybrid-retrieval; do
             scan="$RUNNER_TEMP/$repo.git"
             if ! git clone --quiet --mirror "https://github.com/maahithium/$repo.git" "$scan"; then
               echo "$repo: clone failed"
@@ -25,7 +29,8 @@ jobs:
             fi
             echo "$repo: $(git -C "$scan" rev-list --all --count) reachable commits"
             code=0
-            docker run --rm --network none -e GIT_CONFIG_COUNT=1 -e GIT_CONFIG_KEY_0=safe.directory -e GIT_CONFIG_VALUE_0=/scan -v "$scan:/scan:ro" ghcr.io/gitleaks/gitleaks:v8.30.0 git --redact=100 --log-opts="--all" --exit-code=23 /scan >/dev/null 2>&1 || code=$?
+            # .gitleaks.toml keeps every default rule and documents one known false positive.
+            docker run --rm --network none -e GIT_CONFIG_COUNT=1 -e GIT_CONFIG_KEY_0=safe.directory -e GIT_CONFIG_VALUE_0=/scan -v "$scan:/scan:ro" -v "$GITHUB_WORKSPACE/.gitleaks.toml:/gitleaks.toml:ro" ghcr.io/gitleaks/gitleaks:v8.30.0 git --config=/gitleaks.toml --redact=100 --log-opts="--all" --exit-code=23 /scan >/dev/null 2>&1 || code=$?
             case "$code" in
               0) echo "$repo: no findings from Gitleaks rules";;
               23) echo "$repo: potential credential findings (values suppressed)"; result=1;;
